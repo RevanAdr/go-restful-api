@@ -30,7 +30,10 @@ func (h *CatalogHandlerImpl) List(w http.ResponseWriter, r *http.Request) {
 	responses, err := h.Service.List(ctx)
 
 	if err != nil {
-		WriteJson(w, http.StatusInternalServerError, map[string]string{"error": "could not list categories"})
+		WriteJson(w, http.StatusInternalServerError, WebResponse{
+			Code:   500,
+			Status: "Internal Server Error",
+		})
 		return
 	}
 
@@ -47,7 +50,10 @@ func (h *CatalogHandlerImpl) Get(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.Atoi(strId)
 
 	if err != nil {
-		WriteJson(w, http.StatusBadRequest, map[string]string{"error": "unvalid id"})
+		WriteJson(w, http.StatusBadRequest, WebResponse{
+			Code:   400,
+			Status: "Bad Request",
+		})
 		return
 	}
 
@@ -58,9 +64,15 @@ func (h *CatalogHandlerImpl) Get(w http.ResponseWriter, r *http.Request) {
 
 	switch {
 	case errors.Is(err, ErrNotFound):
-		WriteJson(w, http.StatusNotFound, map[string]string{"error": "category not found"})
+		WriteJson(w, http.StatusNotFound, WebResponse{
+			Code:   404,
+			Status: "Not Found",
+		})
 	case err != nil:
-		WriteJson(w, http.StatusInternalServerError, map[string]string{"error": "internal server error"})
+		WriteJson(w, http.StatusInternalServerError, WebResponse{
+			Code:   500,
+			Status: "Internal Server Error",
+		})
 	default:
 		WriteJson(w, http.StatusOK, WebResponse{
 			Code:   200,
@@ -81,7 +93,10 @@ func (h *CatalogHandlerImpl) Create(w http.ResponseWriter, r *http.Request) {
 	response, err := h.Service.Create(r.Context(), catalog)
 
 	if err != nil {
-		WriteJson(w, http.StatusInternalServerError, map[string]string{"error": "could not create data"})
+		WriteJson(w, http.StatusInternalServerError, WebResponse{
+			Code:   500,
+			Status: "Internal Server Error",
+		})
 		return
 	}
 
@@ -97,7 +112,10 @@ func (h *CatalogHandlerImpl) Delete(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.Atoi(idStr)
 
 	if err != nil {
-		WriteJson(w, http.StatusBadRequest, map[string]string{"error": "invalid id"})
+		WriteJson(w, http.StatusBadRequest, WebResponse{
+			Code:   400,
+			Status: "Bad Request",
+		})
 		return
 	}
 
@@ -105,12 +123,18 @@ func (h *CatalogHandlerImpl) Delete(w http.ResponseWriter, r *http.Request) {
 
 	switch {
 	case errors.Is(rErr, ErrNotFound):
-		WriteJson(w, http.StatusNotFound, map[string]string{"error": "product not found"})
+		WriteJson(w, http.StatusNotFound, WebResponse{
+			Code:   404,
+			Status: "Not Found",
+		})
 		return
 	case rErr != nil:
-		WriteJson(w, http.StatusInternalServerError, map[string]string{"error": "could not delete product"})
+		WriteJson(w, http.StatusInternalServerError, WebResponse{
+			Code:   500,
+			Status: "Internal Server Error",
+		})
 		return
 	default:
-		WriteJson(w, http.StatusNoContent, map[string]string{})
+		WriteJson(w, http.StatusNoContent, WebResponse{})
 	}
 }

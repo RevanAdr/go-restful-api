@@ -34,7 +34,11 @@ func (h *CatalogHandlerImpl) List(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	WriteJson(w, http.StatusOK, responses)
+	WriteJson(w, http.StatusOK, WebResponse{
+		Code:   200,
+		Status: "OK",
+		Data:   responses,
+	})
 }
 
 func (h *CatalogHandlerImpl) Get(w http.ResponseWriter, r *http.Request) {
@@ -58,7 +62,11 @@ func (h *CatalogHandlerImpl) Get(w http.ResponseWriter, r *http.Request) {
 	case err != nil:
 		WriteJson(w, http.StatusInternalServerError, map[string]string{"error": "internal server error"})
 	default:
-		WriteJson(w, http.StatusOK, result)
+		WriteJson(w, http.StatusOK, WebResponse{
+			Code:   200,
+			Status: "OK",
+			Data:   result,
+		})
 	}
 }
 
@@ -77,7 +85,11 @@ func (h *CatalogHandlerImpl) Create(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	WriteJson(w, http.StatusCreated, response)
+	WriteJson(w, http.StatusCreated, WebResponse{
+		Code:   200,
+		Status: "OK",
+		Data:   response,
+	})
 }
 
 func (h *CatalogHandlerImpl) Delete(w http.ResponseWriter, r *http.Request) {

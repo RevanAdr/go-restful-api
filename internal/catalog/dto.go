@@ -19,6 +19,12 @@ type CatalogCreateRequest struct {
 	Name string `validate:"required,min=1,max=100" json:"name"`
 }
 
+type WebResponse struct {
+	Code   int    `json:"code"`
+	Status string `json:"status"`
+	Data   interface{}
+}
+
 func ToWebResponses(raw []CatalogResponse) []CatalogWebResponse {
 	results := []CatalogWebResponse{}
 	for _, v := range raw {

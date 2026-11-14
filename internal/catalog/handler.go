@@ -53,6 +53,7 @@ func (h *CatalogHandlerImpl) Get(w http.ResponseWriter, r *http.Request) {
 		WriteJson(w, http.StatusBadRequest, WebResponse{
 			Code:   400,
 			Status: "Bad Request",
+			Data:   CatalogResponse{},
 		})
 		return
 	}
@@ -67,11 +68,13 @@ func (h *CatalogHandlerImpl) Get(w http.ResponseWriter, r *http.Request) {
 		WriteJson(w, http.StatusNotFound, WebResponse{
 			Code:   404,
 			Status: "Not Found",
+			Data:   CatalogResponse{},
 		})
 	case err != nil:
 		WriteJson(w, http.StatusInternalServerError, WebResponse{
 			Code:   500,
 			Status: "Internal Server Error",
+			Data:   CatalogResponse{},
 		})
 	default:
 		WriteJson(w, http.StatusOK, WebResponse{

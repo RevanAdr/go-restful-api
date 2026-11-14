@@ -20,9 +20,9 @@ type CatalogCreateRequest struct {
 }
 
 type WebResponse struct {
-	Code   int    `json:"code"`
-	Status string `json:"status"`
-	Data   interface{}
+	Code   int         `json:"code"`
+	Status string      `json:"status"`
+	Data   interface{} `json:"data"`
 }
 
 func ToWebResponses(raw []CatalogResponse) []CatalogWebResponse {

@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/RevanAdr/go-restful-api/internal/catalog"
+	"github.com/RevanAdr/go-restful-api/internal/middleware"
 	"github.com/RevanAdr/go-restful-api/internal/platform/config"
 )
 
@@ -25,7 +26,7 @@ func main() {
 
 	server := &http.Server{
 		Addr:              formattedPort,
-		Handler:           router.Route(),
+		Handler:           middleware.Logging(router.Route()),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      15 * time.Second,

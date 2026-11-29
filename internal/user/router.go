@@ -15,6 +15,7 @@ func (rt *Router) Routes() *chi.Mux {
 
 	r.Use()
 	r.Post("/api/register", rt.Handler.Register)
+	r.Post("/api/login", rt.Handler.Login)
 
 	return r
 }

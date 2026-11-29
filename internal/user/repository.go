@@ -13,3 +13,7 @@ func NewRepository(db *gorm.DB) *Repository {
 func (r *Repository) Create(entity *User) error {
 	return r.Db.Create(&entity).Error
 }
+
+func (r *Repository) FindByEmail(entity *User) error {
+	return r.Db.First(&entity, "email = ?", entity.Email).Error
+}

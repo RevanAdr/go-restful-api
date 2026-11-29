@@ -4,16 +4,25 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"os"
 	"time"
 
 	"github.com/RevanAdr/go-restful-api/internal/config"
 	"github.com/RevanAdr/go-restful-api/internal/user"
+	"github.com/joho/godotenv"
 )
 
 func main() {
+	if err := godotenv.Load(".env"); err != nil {
+		panic(err)
+	}
+
+	jwt := os.Getenv("JWT_KEY")
+	token := []byte(jwt)
+
 	gorm := config.NewGormConfig()
 	repository := user.NewRepository(gorm)
-	service := user.NewService(repository)
+	service := user.NewService(repository, &token)
 	handler := user.NewHandler(service)
 	router := user.NewRouter(handler)
 

@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS tasks (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    task_name VARCHAR(255) NOT NULL,
+    task_detail VARCHAR(510) NOT NULL,
+    user_id BIGINT NOT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY (user_id) REFERENCES users(id)
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

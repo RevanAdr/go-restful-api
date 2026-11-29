@@ -1,6 +1,6 @@
 services:
   mysql:
-    container-name: mysql
+    container_name: mysql
     image: docker.io/library/mysql:8.0
     environment:
       MYSQL_ROOT_PASSWORD: "${MYSQL_PASSWORD}"

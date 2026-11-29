@@ -1,6 +1,10 @@
 package user
 
-import "gorm.io/gorm"
+import (
+	"errors"
+
+	"gorm.io/gorm"
+)
 
 type Repository struct {
 	Db *gorm.DB
@@ -15,5 +19,11 @@ func (r *Repository) Create(entity *User) error {
 }
 
 func (r *Repository) FindByEmail(entity *User) error {
-	return r.Db.First(&entity, "email = ?", entity.Email).Error
+	if err := r.Db.Select("id", "password").Where("email = ?", entity.Email).Take(&entity).Error; err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return ErrNotFound
+		}
+		return err
+	}
+	return nil
 }

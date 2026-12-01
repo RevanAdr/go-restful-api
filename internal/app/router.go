@@ -33,7 +33,7 @@ func Run() *chi.Mux {
 	r.Post("/users/login", userHandler.Login)
 
 	r.Get("/tasks", taskHandler.List)
-	r.Post("/tasks", taskHandler.Create)
+	r.Post("/tasks/create", taskHandler.Create)
 
 	return r
 }

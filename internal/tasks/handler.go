@@ -2,18 +2,17 @@ package tasks
 
 import (
 	"net/http"
-	"strconv"
 
 	"github.com/RevanAdr/go-restful-api/internal/httpx"
-	"github.com/go-chi/chi/v5"
 )
 
 type Handler struct {
 	Service *Service
+	Jwt     []byte
 }
 
-func NewHandler(service *Service) *Handler {
-	return &Handler{Service: service}
+func NewHandler(service *Service, jwt []byte) *Handler {
+	return &Handler{Service: service, Jwt: jwt}
 }
 
 func (h *Handler) Create(w http.ResponseWriter, r *http.Request) {
@@ -32,13 +31,15 @@ func (h *Handler) Create(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) List(w http.ResponseWriter, r *http.Request) {
-	idParam := chi.URLParam(r, "id")
-	uId, err := strconv.Atoi(idParam)
+	cookie, err := r.Cookie("access_token")
 	if err != nil {
-		httpx.JSON(w, http.StatusBadRequest, nil)
+		httpx.JSON(w, http.StatusUnauthorized, nil)
 		return
 	}
-	responses, err := h.Service.List(&uId)
+	token := cookie.Value
+	id := ParseTokenGetId(token, h.Jwt)
+
+	responses, err := h.Service.List(&id)
 	if err != nil {
 		httpx.JSON(w, http.StatusInternalServerError, nil)
 		return

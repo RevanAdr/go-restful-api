@@ -26,7 +26,7 @@ func Run() *chi.Mux {
 
 	taskRepo := tasks.NewRepository(config)
 	taskService := tasks.NewService(taskRepo)
-	taskHandler := tasks.NewHandler(taskService)
+	taskHandler := tasks.NewHandler(taskService, token)
 
 	r := chi.NewMux()
 	r.Post("/users/register", userHandler.Register)

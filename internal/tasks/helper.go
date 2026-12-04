@@ -20,24 +20,20 @@ func ToResponses(entities []Task) []Response {
 }
 
 func ParseTokenGetId(token string, secret []byte) int {
-	result, err := jwt.Parse(token, func(t *jwt.Token) (any, error) {
+	claims := &Claims{}
+	t, err := jwt.ParseWithClaims(token, claims, func(t *jwt.Token) (any, error) {
 		return secret, nil
-	}, jwt.WithValidMethods([]string{"HS256"}))
+	}, jwt.WithValidMethods([]string{jwt.SigningMethodHS256.Alg()}))
 
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	if !result.Valid {
-		log.Fatal("invalid token")
+	if !t.Valid {
+		log.Fatal("unvalid method!")
 	}
 
-	claims, err := result.Claims.GetSubject()
-	if err != nil {
-		log.Fatal("unexpected claims format")
-	}
-
-	id, err := strconv.Atoi(claims)
+	id, err := strconv.Atoi(claims.Subject)
 	if err != nil {
 		log.Fatal(err)
 	}
